@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marwane Mohammedi — FullStack & WordPress Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --accent: #63b3ed;
+    --purple: #a78bfa;
+    --indigo: #6366f1;
+    --green: #34d399;
+    --amber: #f59e0b;
+    --bg: #080b14;
+    --surface: rgba(15,20,35,0.9);
+    --border: rgba(99,179,237,0.15);
+    --text: #e2e8f0;
+    --muted: rgba(226,232,240,0.55);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  .grid-bg {
+    position: fixed; top:0; left:0; width:100%; height:100%; z-index:0; pointer-events:none;
+    background-image: linear-gradient(rgba(99,179,237,0.04) 1px,transparent 1px), linear-gradient(90deg,rgba(99,179,237,0.04) 1px,transparent 1px);
+    background-size: 40px 40px;
+  }
+  .blob { position:fixed; border-radius:50%; filter:blur(90px); pointer-events:none; z-index:0; animation: drift 12s ease-in-out infinite alternate; }
+  .blob-1 { width:380px; height:380px; background:rgba(99,102,241,0.13); top:-100px; left:-100px; animation-delay:0s; }
+  .blob-2 { width:300px; height:300px; background:rgba(6,182,212,0.1); bottom:80px; right:-80px; animation-delay:-4s; }
+  .blob-3 { width:240px; height:240px; background:rgba(168,85,247,0.09); top:45%; left:35%; animation-delay:-8s; }
+
+  @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(20px,30px) scale(1.05); } }
+
+  .content { position:relative; z-index:1; }
+
+  nav {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:18px 48px;
+    border-bottom:0.5px solid var(--border);
+    background:rgba(8,11,20,0.75);
+    backdrop-filter:blur(14px);
+    position:sticky; top:0; z-index:100;
+  }
+  .logo { font-family:'JetBrains Mono',monospace; font-size:15px; color:var(--accent); letter-spacing:0.05em; text-decoration:none; }
+  .logo span { color:var(--purple); }
+  .nav-links { display:flex; gap:28px; list-style:none; }
+  .nav-links a { font-size:13px; color:rgba(226,232,240,0.55); text-decoration:none; letter-spacing:0.03em; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--accent); }
+  .nav-cta { padding:8px 20px !important; border-radius:8px; background:linear-gradient(135deg,#6366f1,#8b5cf6); color:#fff !important; font-size:13px; font-weight:500; }
+
+  .hero { padding:100px 48px 72px; max-width:760px; }
+  .badge {
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(99,179,237,0.08); border:0.5px solid rgba(99,179,237,0.28);
+    border-radius:100px; padding:6px 16px;
+    font-size:12px; color:var(--accent); letter-spacing:0.06em; margin-bottom:32px;
+    font-family:'JetBrains Mono',monospace;
+    animation: fadeUp 0.6s ease both;
+  }
+  .badge::before { content:''; width:7px; height:7px; border-radius:50%; background:var(--green); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px);} to{opacity:1;transform:translateY(0);} }
+
+  h1.name {
+    font-size:58px; font-weight:700; line-height:1.08; letter-spacing:-0.02em;
+    background:linear-gradient(140deg,#e2e8f0 20%,#63b3ed 55%,#a78bfa 90%);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    margin-bottom:14px; animation:fadeUp 0.6s 0.1s ease both;
+  }
+  .hero-role { font-size:19px; color:var(--purple); font-weight:500; margin-bottom:22px; font-family:'JetBrains Mono',monospace; animation:fadeUp 0.6s 0.2s ease both; }
+  .hero-role::before { content:'> '; color:rgba(167,139,250,0.45); }
+  .hero-desc { font-size:16px; line-height:1.75; color:var(--muted); max-width:540px; margin-bottom:40px; animation:fadeUp 0.6s 0.3s ease both; }
+  .ctas { display:flex; gap:14px; flex-wrap:wrap; animation:fadeUp 0.6s 0.4s ease both; }
+
+  .btn-primary {
+    display:inline-flex; align-items:center; gap:8px;
+    padding:13px 28px; border-radius:9px; font-size:14px; font-weight:500;
+    background:linear-gradient(135deg,#6366f1,#8b5cf6);
+    color:#fff; border:none; cursor:pointer; text-decoration:none;
+    font-family:'Space Grotesk',sans-serif; letter-spacing:0.02em;
+    transition:transform 0.15s, box-shadow 0.2s;
+  }
+  .btn-primary:hover { transform:translateY(-2px); box-shadow:0 10px 28px rgba(99,102,241,0.35); }
+
+  .btn-ghost {
+    display:inline-flex; align-items:center; gap:8px;
+    padding:13px 28px; border-radius:9px; font-size:14px; font-weight:500;
+    background:transparent; color:var(--accent); text-decoration:none;
+    border:0.5px solid rgba(99,179,237,0.38); cursor:pointer;
+    font-family:'Space Grotesk',sans-serif;
+    transition:background 0.2s, transform 0.15s;
+  }
+  .btn-ghost:hover { background:rgba(99,179,237,0.08); transform:translateY(-1px); }
+
+  section { padding:72px 48px; }
+  .sec-label { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.14em; color:var(--indigo); margin-bottom:8px; text-transform:uppercase; }
+  .sec-title { font-size:30px; font-weight:700; color:var(--text); margin-bottom:40px; letter-spacing:-0.01em; }
+  .sec-title span { color:var(--accent); }
+
+  .stats-row { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; padding:0 48px 56px; }
+  .stat { background:var(--surface); border:0.5px solid var(--border); border-radius:14px; padding:24px; text-align:center; transition:border-color 0.2s; }
+  .stat:hover { border-color:rgba(99,179,237,0.3); }
+  .stat-num { font-size:34px; font-weight:700; background:linear-gradient(135deg,var(--accent),var(--purple)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; font-family:'JetBrains Mono',monospace; }
+  .stat-label { font-size:12px; color:rgba(226,232,240,0.4); margin-top:6px; letter-spacing:0.03em; }
+
+  .skills-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); gap:10px; }
+  .chip { background:var(--surface); border:0.5px solid var(--border); border-radius:9px; padding:13px 18px; font-size:13px; color:rgba(226,232,240,0.8); font-family:'JetBrains Mono',monospace; display:flex; align-items:center; gap:9px; transition:border-color 0.2s, transform 0.15s; }
+  .chip:hover { border-color:rgba(99,179,237,0.38); transform:translateY(-1px); }
+  .dot { width:7px; height:7px; border-radius:50%; flex-shrink:0; }
+
+  .projects-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; }
+  .pcard { background:var(--surface); border:0.5px solid var(--border); border-radius:16px; padding:26px; position:relative; overflow:hidden; transition:border-color 0.25s, transform 0.2s, box-shadow 0.2s; }
+  .pcard::before { content:''; position:absolute; top:0; left:0; right:0; height:2.5px; }
+  .pcard:hover { border-color:rgba(99,179,237,0.32); transform:translateY(-3px); box-shadow:0 16px 40px rgba(0,0,0,0.3); }
+  .c1::before { background:linear-gradient(90deg,var(--green),var(--accent)); }
+  .c2::before { background:linear-gradient(90deg,var(--purple),#ec4899); }
+  .c3::before { background:linear-gradient(90deg,var(--accent),var(--purple)); }
+  .c4::before { background:linear-gradient(90deg,var(--amber),#ef4444); }
+  .c5::before { background:linear-gradient(90deg,var(--green),var(--purple)); }
+
+  .live-badge { position:absolute; top:18px; right:18px; background:rgba(52,211,153,0.13); border:0.5px solid rgba(52,211,153,0.32); border-radius:100px; padding:4px 11px; font-size:11px; color:var(--green); font-family:'JetBrains Mono',monospace; display:flex; align-items:center; gap:6px; }
+  .live-dot { width:5px; height:5px; border-radius:50%; background:var(--green); animation:pulse 2s infinite; }
+
+  .picon { width:44px; height:44px; border-radius:11px; display:flex; align-items:center; justify-content:center; margin-bottom:18px; }
+  .ptitle { font-size:17px; font-weight:600; color:var(--text); margin-bottom:9px; }
+  .pdesc { font-size:13px; color:var(--muted); line-height:1.65; margin-bottom:18px; }
+  .ptags { display:flex; flex-wrap:wrap; gap:7px; }
+  .tag { font-family:'JetBrains Mono',monospace; font-size:11px; padding:4px 11px; border-radius:100px; background:rgba(99,179,237,0.08); border:0.5px solid rgba(99,179,237,0.22); color:var(--accent); }
+  .pfooter { display:flex; justify-content:space-between; align-items:center; margin-top:18px; padding-top:14px; border-top:0.5px solid rgba(99,179,237,0.09); }
+  .pstatus { font-size:11px; color:rgba(226,232,240,0.32); font-family:'JetBrains Mono',monospace; }
+  .plink { font-size:12px; color:var(--accent); text-decoration:none; display:flex; align-items:center; gap:5px; transition:color 0.2s; }
+  .plink:hover { color:var(--purple); }
+
+  .contact-card { background:var(--surface); border:0.5px solid var(--border); border-radius:18px; padding:40px; display:grid; grid-template-columns:1fr 1fr; gap:36px; }
+  .cinfo h3 { font-size:22px; font-weight:700; color:var(--text); margin-bottom:10px; }
+  .cinfo p { font-size:14px; color:var(--muted); line-height:1.7; margin-bottom:24px; }
+  .cdet { display:flex; align-items:center; gap:12px; font-size:13px; color:rgba(226,232,240,0.6); margin-bottom:12px; }
+  .cdet i { color:var(--indigo); font-size:17px; }
+  .cdet a { color:rgba(226,232,240,0.6); text-decoration:none; transition:color 0.2s; }
+  .cdet a:hover { color:var(--accent); }
+  .social-links { display:flex; gap:10px; margin-top:20px; }
+  .social-btn { display:inline-flex; align-items:center; gap:7px; padding:9px 16px; border-radius:8px; font-size:12px; font-weight:500; background:rgba(99,179,237,0.08); border:0.5px solid var(--border); color:var(--accent); text-decoration:none; font-family:'JetBrains Mono',monospace; transition:background 0.2s, border-color 0.2s; }
+  .social-btn:hover { background:rgba(99,179,237,0.14); border-color:rgba(99,179,237,0.35); }
+
+  .cform { display:flex; flex-direction:column; gap:12px; }
+  .cform input, .cform textarea { background:rgba(8,11,20,0.85); border:0.5px solid rgba(99,179,237,0.2); border-radius:9px; padding:12px 16px; font-size:14px; color:var(--text); font-family:'Space Grotesk',sans-serif; outline:none; resize:none; transition:border-color 0.2s; width:100%; }
+  .cform input:focus, .cform textarea:focus { border-color:rgba(99,179,237,0.5); }
+  .cform input::placeholder, .cform textarea::placeholder { color:rgba(226,232,240,0.22); }
+
+  footer { border-top:0.5px solid rgba(99,179,237,0.1); padding:28px 48px; display:flex; justify-content:space-between; align-items:center; font-size:12px; color:rgba(226,232,240,0.28); font-family:'JetBrains Mono',monospace; }
+  .fd { color:var(--indigo); }
+
+  @media(max-width:768px){
+    nav { padding:16px 20px; }
+    .nav-links { gap:14px; }
+    .hero, section { padding-left:20px; padding-right:20px; }
+    h1.name { font-size:36px; }
+    .stats-row { grid-template-columns:1fr; padding:0 20px 40px; }
+    .contact-card { grid-template-columns:1fr; }
+    footer { padding:20px; flex-direction:column; gap:8px; text-align:center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<div class="content">
+
+  <nav>
+    <a href="#" class="logo"><span>Mart1</span></a>
+    <ul class="nav-links">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="mailto:work.mohammedimarwane@gmail.com" class="nav-cta">Hire me</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="badge">Available for hire &amp; freelance</div>
+    <h1 class="name">Marwane<br>Mohammedi</h1>
+    <div class="hero-role">FullStack &amp; WordPress Developer</div>
+    <p class="hero-desc">Computer Science graduate from Ain Temouchent, Algeria. I build fast, modern web interfaces with React and craft flexible WordPress sites. I've shipped real client projects — landing pages, apps, and AI-powered tools.</p>
+    <div class="ctas">
+      <a href="#projects" class="btn-primary"><i class="ti ti-layout-grid"></i> View Projects</a>
+      <a href="#contact" class="btn-ghost"><i class="ti ti-send"></i> Get in touch</a>
+    </div>
+  </section>
+
+  <div class="stats-row">
+    <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Projects Shipped</div></div>
+    <div class="stat"><div class="stat-num">2</div><div class="stat-label">Live Client Sites</div></div>
+    <div class="stat"><div class="stat-num">3</div><div class="stat-label">Languages Spoken</div></div>
+  </div>
+
+  <section id="skills">
+    <div class="sec-label">// stack</div>
+    <h2 class="sec-title">What I <span>work with</span></h2>
+    <div class="skills-grid">
+      <div class="chip"><span class="dot" style="background:#61dafb"></span>React</div>
+      <div class="chip"><span class="dot" style="background:#f7df1e"></span>JavaScript</div>
+      <div class="chip"><span class="dot" style="background:#21759b"></span>WordPress</div>
+      <div class="chip"><span class="dot" style="background:#e34f26"></span>HTML5</div>
+      <div class="chip"><span class="dot" style="background:#1572b6"></span>CSS3</div>
+      <div class="chip"><span class="dot" style="background:#a78bfa"></span>Python</div>
+      <div class="chip"><span class="dot" style="background:#f05032"></span>Git</div>
+      <div class="chip"><span class="dot" style="background:#34d399"></span>Elementor</div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="sec-label">// work</div>
+    <h2 class="sec-title">Featured <span>Projects</span></h2>
+    <div class="projects-grid">
+
+      <div class="pcard c1">
+        <div class="live-badge"><span class="live-dot"></span>Live</div>
+        <div class="picon" style="background:rgba(52,211,153,0.12)"><i class="ti ti-leaf" style="color:#34d399;font-size:22px"></i></div>
+        <div class="ptitle">EcoDar Cleaning</div>
+        <div class="pdesc">Full landing page for a premium eco-friendly cleaning service in Oran. Bilingual (FR/AR), WhatsApp booking, pricing plans, testimonials &amp; FAQ.</div>
+        <div class="ptags"><span class="tag">HTML/CSS</span><span class="tag">JS</span><span class="tag">Landing Page</span></div>
+        <div class="pfooter">
+          <span class="pstatus">Client project</span>
+          <a href="https://eco-dar.vercel.app/" target="_blank" class="plink">Visit site <i class="ti ti-external-link" style="font-size:13px"></i></a>
+        </div>
+      </div>
+
+      <div class="pcard c2">
+        <div class="live-badge"><span class="live-dot"></span>Live</div>
+        <div class="picon" style="background:rgba(167,139,250,0.12)"><i class="ti ti-device-gamepad-2" style="color:#a78bfa;font-size:22px"></i></div>
+        <div class="ptitle">GetGames</div>
+        <div class="pdesc">Mobile games download platform with a Web3 / glassmorphism UI. Dark futuristic design with smooth animations and a modern browsing experience.</div>
+        <div class="ptags"><span class="tag">React</span><span class="tag">Web3 UI</span><span class="tag">Glassmorphism</span></div>
+        <div class="pfooter">
+          <span class="pstatus">Personal project</span>
+          <a href="https://getgames.vercel.app/" target="_blank" class="plink">Visit site <i class="ti ti-external-link" style="font-size:13px"></i></a>
+        </div>
+      </div>
+
+      <div class="pcard c3">
+        <div class="picon" style="background:rgba(99,179,237,0.12)"><i class="ti ti-bus" style="color:#63b3ed;font-size:22px"></i></div>
+        <div class="ptitle">Real-Time Bus Tracker</div>
+        <div class="pdesc">Full-stack app tracking city buses live using GPS. Riders see live position updates on a map with no page refresh needed.</div>
+        <div class="ptags"><span class="tag">React</span><span class="tag">GPS API</span><span class="tag">Full-stack</span></div>
+        <div class="pfooter">
+          <span class="pstatus">In progress</span>
+          <a href="https://github.com/iiiMart1" target="_blank" class="plink">GitHub <i class="ti ti-external-link" style="font-size:13px"></i></a>
+        </div>
+      </div>
+
+      <div class="pcard c4">
+        <div class="picon" style="background:rgba(245,158,11,0.12)"><i class="ti ti-scan" style="color:#f59e0b;font-size:22px"></i></div>
+        <div class="ptitle">Facial Recognition Attendance</div>
+        <div class="pdesc">AI-powered system that automates student attendance using computer vision. Eliminates manual roll calls entirely.</div>
+        <div class="ptags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">AI / ML</span></div>
+        <div class="pfooter">
+          <span class="pstatus">Final year project</span>
+          <a href="https://github.com/iiiMart1" target="_blank" class="plink">GitHub <i class="ti ti-external-link" style="font-size:13px"></i></a>
+        </div>
+      </div>
+
+      <div class="pcard c5">
+        <div class="picon" style="background:rgba(52,211,153,0.12)"><i class="ti ti-school" style="color:#34d399;font-size:22px"></i></div>
+        <div class="ptitle">Student Grade Manager</div>
+        <div class="pdesc">C-language system for managing student records, grades, and automatic GPA calculation with full CRUD operations.</div>
+        <div class="ptags"><span class="tag">C</span><span class="tag">Data Structures</span><span class="tag">CLI</span></div>
+        <div class="pfooter">
+          <span class="pstatus">Completed</span>
+          <a href="https://github.com/iiiMart1" target="_blank" class="plink">GitHub <i class="ti ti-external-link" style="font-size:13px"></i></a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="sec-label">// contact</div>
+    <h2 class="sec-title">Let's <span>work together</span></h2>
+    <div class="contact-card">
+      <div class="cinfo">
+        <h3>Marwane Mohammedi</h3>
+        <p>Open to frontend &amp; WordPress roles and freelance projects. Based in Algeria, available remotely worldwide.</p>
+        <div class="cdet"><i class="ti ti-mail"></i> <a href="mailto:iiimart1@gmail.com">iiimart1@gmail.com</a></div>
+        <div class="cdet"><i class="ti ti-phone"></i> +213 659 616 838</div>
+        <div class="cdet"><i class="ti ti-map-pin"></i> Ain Temouchent, Algeria</div>
+        <div class="cdet"><i class="ti ti-world"></i> Available remotely</div>
+        <div class="social-links">
+          <a href="https://github.com/iiiMart1" target="_blank" class="social-btn"><i class="ti ti-brand-github"></i> GitHub</a>
+          <a href="mailto:iiimart1@gmail.com" class="social-btn"><i class="ti ti-mail"></i> Email</a>
+        </div>
+      </div>
+      <div class="cform">
+        <input type="text" placeholder="Your name" />
+        <input type="email" placeholder="Your email" />
+        <textarea rows="5" placeholder="Tell me about your project..."></textarea>
+        <a href="mailto:iiimart1@gmail.com" class="btn-primary" style="justify-content:center;text-decoration:none">
+          Send message <i class="ti ti-send" style="font-size:15px"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Marwane Mohammedi <span class="fd">•</span> 2026</span>
+    <span>Built with React <span class="fd">&amp;</span> passion <span class="fd">
+  </footer>
+
+</div>
+</body>
+</html>
